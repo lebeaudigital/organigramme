@@ -5,7 +5,6 @@
 import { createChart, updateChart } from '../api/charts-api.js';
 import { initAppearance } from './appearance.js';
 import { hydrateChart, toPayload } from './factory.js';
-import { initHeader } from './header-form.js';
 import { initPreview } from './preview.js';
 import { initSections } from './sections.js';
 import { refreshShortcode } from './shortcode.js';
@@ -26,7 +25,6 @@ if (statusInput) {
     statusInput.value = getChart().status === 'draft' ? 'draft' : 'publish';
 }
 
-initHeader();
 initSections();
 initAppearance();
 initPreview();

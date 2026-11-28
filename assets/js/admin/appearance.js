@@ -43,7 +43,7 @@ export function initAppearance() {
 
     const hint = document.createElement('p');
     hint.className = 'orga-hint';
-    hint.textContent = 'Ces couleurs habillent l’en-tête, les pastilles du bureau et le bandeau de saison. Chaque groupe a sa propre couleur.';
+    hint.textContent = 'Ces couleurs habillent les titres de section et les pastilles du bureau. Chaque groupe a sa propre couleur.';
 
     host.append(head, row, hint);
 }

@@ -371,7 +371,7 @@
     min-height: 220px;
     border: 1px solid #e4ebf5;
     border-radius: 14px;
-    background: #e7eef8;
+    background: transparent;
 }
 
 .orga-preview__stage {

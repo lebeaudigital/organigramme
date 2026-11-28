@@ -3,7 +3,7 @@
  * Plugin Name: Organigramme
  * Plugin URI: https://github.com/lebeaudigital/organigramme
  * Description: Créez des organigrammes de club ou d'association — bureau, membres et groupes — puis affichez-les par shortcode ou bloc.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Le Beau Digital
  * Author URI: https://lebeaudigital.com
  * License: GPL v2 or later
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('ORGANIGRAMME_VERSION', '1.0.0');
+define('ORGANIGRAMME_VERSION', '1.0.1');
 define('ORGANIGRAMME_FILE', __FILE__);
 define('ORGANIGRAMME_DIR', plugin_dir_path(__FILE__));
 define('ORGANIGRAMME_URL', plugin_dir_url(__FILE__));

@@ -28,7 +28,6 @@ $list_url = admin_url('admin.php?page=organigramme');
 
     <div class="orga-layout">
         <div class="orga-main">
-            <section class="orga-card" data-org-header></section>
             <section class="orga-card">
                 <header class="orga-card__head">
                     <h2><?php esc_html_e('Sections', 'organigramme'); ?></h2>

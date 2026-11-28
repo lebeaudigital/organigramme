@@ -75,79 +75,10 @@ final class Organigramme_Renderer {
             $html .= '<div class="orgm-toolbar"><button type="button" class="orgm-print" data-orgm-print>'
                 . esc_html__('Imprimer', 'organigramme') . '</button></div>';
         }
-        $html .= self::hero($chart, $preview);
         $html .= '<div class="orgm-body">' . $sections . '</div>';
         $html .= '</div>';
 
         return $html;
-    }
-
-    /**
-     * @param array<string, mixed> $chart
-     */
-    private static function hero(array $chart, bool $preview): string {
-        $organization = (string) $chart['organization'];
-        $headline = (string) $chart['headline'];
-        $accent = (string) $chart['headline_accent'];
-        $season = (string) $chart['season'];
-        $logo_id = (int) $chart['logo_id'];
-        $decor_id = (int) $chart['decor_id'];
-
-        $has_text = $organization !== '' || $headline !== '' || $accent !== '' || $season !== '';
-        if (!$has_text && $logo_id === 0 && $decor_id === 0) {
-            if (!$preview) {
-                return '';
-            }
-            $headline = __('Organigramme', 'organigramme');
-        }
-
-        $html = '<header class="orgm-hero">';
-        $html .= '<div class="orgm-hero__main">';
-        $html .= self::logo($logo_id, $organization);
-        $html .= '<div class="orgm-hero__titles">';
-        if ($organization !== '') {
-            $html .= '<p class="orgm-org">' . esc_html($organization) . '</p>';
-        }
-        if ($headline !== '') {
-            $html .= '<h2 class="orgm-headline">' . esc_html($headline) . '</h2>';
-        }
-        if ($accent !== '') {
-            $html .= '<p class="orgm-accent">' . esc_html($accent) . '</p>';
-        }
-        $html .= '</div></div>';
-
-        if ($season !== '') {
-            $html .= '<p class="orgm-season">' . esc_html($season) . '</p>';
-        }
-
-        if ($decor_id > 0) {
-            $image = wp_get_attachment_image($decor_id, 'large', false, [
-                'class' => 'orgm-hero__photo-img',
-                'alt' => '',
-            ]);
-            if (is_string($image) && $image !== '') {
-                $html .= '<div class="orgm-hero__photo" aria-hidden="true">' . $image . '</div>';
-            }
-        }
-
-        $html .= '</header>';
-        return $html;
-    }
-
-    private static function logo(int $id, string $organization): string {
-        if ($id > 0) {
-            $image = wp_get_attachment_image($id, 'medium', false, [
-                'class' => 'orgm-logo__img',
-                'alt' => $organization !== '' ? $organization : __('Logo', 'organigramme'),
-            ]);
-            if (is_string($image) && $image !== '') {
-                return '<div class="orgm-logo">' . $image . '</div>';
-            }
-        }
-
-        return '<div class="orgm-logo" aria-hidden="true"><span class="orgm-logo__fallback">'
-            . esc_html(self::monogram($organization))
-            . '</span></div>';
     }
 
     /**
@@ -376,24 +307,6 @@ final class Organigramme_Renderer {
             return '';
         }
         return ' ' . implode(' ', $safe);
-    }
-
-    private static function monogram(string $text): string {
-        $skip = ['de', 'du', 'des', 'le', 'la', 'les', 'et', 'of', 'the', 'and', 'd'];
-        $chunks = preg_split('/[\s-]+/u', trim($text)) ?: [];
-        $letters = '';
-        foreach ($chunks as $chunk) {
-            $clean = preg_replace('/[^\p{L}\p{N}]/u', '', $chunk) ?? '';
-            if ($clean === '' || in_array(mb_strtolower($clean), $skip, true)) {
-                continue;
-            }
-            $letters .= mb_strtoupper(mb_substr($clean, 0, 1));
-            if (mb_strlen($letters) >= 4) {
-                break;
-            }
-        }
-
-        return $letters !== '' ? $letters : 'ORG';
     }
 
     private static function initials_from_name(string $name): string {
